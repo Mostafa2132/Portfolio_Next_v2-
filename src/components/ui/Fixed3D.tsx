@@ -1,14 +1,30 @@
 "use client";
 
-import { useRef, useMemo } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Sparkles, Environment } from "@react-three/drei";
 import * as THREE from "three";
+
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Environment, Float, Sparkles } from "@react-three/drei";
+import { useMemo, useRef } from "react";
 
 // DNA-like double helix rings orbiting the core
 function HelixRing({ radius, speed, color, offset }: { radius: number; speed: number; color: string; offset: number }) {
   const ref = useRef<THREE.Group>(null);
-  const points = useMemo(() => {
+
+  const lineObject = useMemo(() => {
+    const points: THREE.Vector3[] = [];
+    for (let i = 0; i < 60; i++) {
+      const angle = (i / 60) * Math.PI * 2;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle * 3) * 0.3;
+      const z = Math.sin(angle) * radius;
+      points.push(new THREE.Vector3(x, y, z));
+    }
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const material = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.6 });
+    return new THREE.Line(geometry, material);
+  }, [radius, color]);
+
+  const spherePoints = useMemo(() => {
     const pts: THREE.Vector3[] = [];
     for (let i = 0; i < 60; i++) {
       const angle = (i / 60) * Math.PI * 2;
@@ -17,12 +33,8 @@ function HelixRing({ radius, speed, color, offset }: { radius: number; speed: nu
       const z = Math.sin(angle) * radius;
       pts.push(new THREE.Vector3(x, y, z));
     }
-    return pts;
+    return pts.filter((_, i) => i % 10 === 0);
   }, [radius]);
-
-  const geometry = useMemo(() => {
-    return new THREE.BufferGeometry().setFromPoints(points);
-  }, [points]);
 
   useFrame(({ clock }) => {
     if (ref.current) {
@@ -33,11 +45,8 @@ function HelixRing({ radius, speed, color, offset }: { radius: number; speed: nu
 
   return (
     <group ref={ref}>
-      <line geometry={geometry}>
-        <lineBasicMaterial color={color} transparent opacity={0.6} />
-      </line>
-      {/* Small spheres along the ring */}
-      {points.filter((_, i) => i % 10 === 0).map((pt, i) => (
+      <primitive object={lineObject} />
+      {spherePoints.map((pt, i) => (
         <mesh key={i} position={[pt.x, pt.y, pt.z]}>
           <sphereGeometry args={[0.04, 8, 8]} />
           <meshStandardMaterial color={color} emissive={color} emissiveIntensity={2} />
@@ -151,7 +160,7 @@ function ScrollAnimatedMesh() {
 export function Fixed3D() {
   return (
     <div
-      className="fixed inset-0 w-full h-full z-30 hidden md:block mix-blend-screen opacity-80"
+      className="hidden md:block z-30 fixed inset-0 opacity-80 w-full h-full mix-blend-screen"
       style={{ pointerEvents: "none" }}
     >
       <Canvas

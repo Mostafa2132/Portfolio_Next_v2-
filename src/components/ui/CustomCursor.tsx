@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+
 import gsap from "gsap";
+import { motion } from "framer-motion";
 
 export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -74,7 +75,7 @@ export function CustomCursor() {
   return (
     <motion.div
       ref={cursorRef}
-      className="fixed top-0 left-0 w-4 h-4 rounded-full pointer-events-none z-[9999] mix-blend-difference flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2 hidden md:flex"
+      className="hidden top-0 left-0 z-[9999] fixed flex md:flex justify-center items-center rounded-full w-4 h-4 -translate-x-1/2 -translate-y-1/2 pointer-events-none mix-blend-difference transform"
       animate={{
         width: isHovered ? (cursorText ? 80 : 40) : 16,
         height: isHovered ? (cursorText ? 80 : 40) : 16,
@@ -84,7 +85,7 @@ export function CustomCursor() {
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
       {cursorText && (
-        <span className="text-black text-xs font-bold font-mono text-center tracking-widest">
+        <span className="font-mono font-bold text-black text-xs text-center tracking-widest">
           {cursorText}
         </span>
       )}
