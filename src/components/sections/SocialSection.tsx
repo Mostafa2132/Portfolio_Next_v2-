@@ -16,7 +16,7 @@ interface SocialLink {
 
 export function SocialSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
+const itemsRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   const socialLinks: SocialLink[] = [
@@ -44,7 +44,7 @@ export function SocialSection() {
     {
       icon: <FaWhatsapp size={28} />,
       label: "WHATSAPP",
-      href: "https://wa.me/+201091320767",
+      href: "https://wa.me/201091320767",
       color: "#00F5FF",
       glowColor: "rgba(0, 245, 255, 0.5)",
     },
@@ -102,7 +102,7 @@ export function SocialSection() {
 
     // Hover handler
     const handleHoverEnter = (e: MouseEvent, color: string, glowColor: string) => {
-      const target = e.currentTarget as HTMLDivElement;
+     const target = e.currentTarget as HTMLElement;
 
       gsap.to(target, {
         scale: 1.35,
