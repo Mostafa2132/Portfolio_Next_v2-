@@ -1,10 +1,11 @@
 "use client";
 
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { Mail, ArrowUpRight } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import gsap from "gsap";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,26 +40,26 @@ export function Footer() {
   };
 
   return (
-    <footer ref={footerRef} className="relative bg-background pt-12 md:pt-20 pb-8 md:pb-10 border-t border-white/10 overflow-hidden">
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-48 md:h-64 bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
+    <footer ref={footerRef} className="relative bg-background pt-12 md:pt-20 pb-8 md:pb-10 border-white/10 border-t overflow-hidden">
+      <div className="bottom-0 left-1/2 absolute bg-primary/10 blur-[120px] rounded-full w-full max-w-3xl h-48 md:h-64 -translate-x-1/2 pointer-events-none" />
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-12 md:mb-20">
+      <div className="z-10 relative mx-auto px-4 sm:px-6 container">
+        <div className="gap-8 md:gap-12 grid grid-cols-1 md:grid-cols-2 mb-12 md:mb-20">
           <div>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-heading font-bold mb-4 md:mb-6">
+            <h2 className="mb-4 md:mb-6 font-heading font-bold text-3xl sm:text-4xl md:text-6xl">
               Let&apos;s Build <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+              <span className="bg-clip-text bg-gradient-to-r from-primary to-secondary text-transparent">
                 The Future
               </span>
             </h2>
-            <p className="text-muted font-sans text-sm md:text-base max-w-md">
+            <p className="max-w-md font-sans text-muted text-sm md:text-base">
               Available for freelance opportunities and open to discussing full-time roles in forward-thinking companies.
             </p>
           </div>
-          <div className="flex flex-col md:items-end justify-end space-y-4">
+          <div className="flex flex-col justify-end md:items-end space-y-4">
             <a
               href="mailto:12m0stafa7@gmail.com"
-              className="text-lg sm:text-2xl md:text-4xl font-heading hover:text-primary transition-colors flex items-center gap-2 break-all"
+              className="flex items-center gap-2 font-heading hover:text-primary text-lg sm:text-2xl md:text-4xl break-all transition-colors"
               data-cursor-text="EMAIL"
             >
               12m0stafa7@gmail.com <ArrowUpRight size={20} className="shrink-0" />
@@ -66,7 +67,7 @@ export function Footer() {
             <a
               href="/Mostafa_Mohamed_CV_ATS.pdf"
               target="_blank"
-              className="bg-white text-black px-6 md:px-8 py-3 md:py-4 rounded-full font-sans font-medium hover:scale-105 transition-transform inline-block text-center text-sm md:text-base w-full sm:w-auto"
+              className="inline-block bg-white px-6 md:px-8 py-3 md:py-4 rounded-full w-full sm:w-auto font-sans font-medium text-black text-sm md:text-base text-center hover:scale-105 transition-transform"
               data-cursor-text="CV"
             >
               View & Download CV
@@ -74,24 +75,33 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center pt-6 md:pt-8 border-t border-white/10 text-xs md:text-sm font-mono text-muted gap-4">
-          <p className="text-center md:text-left">© {new Date().getFullYear()} Mostafa Mohamed Ebrahem. All rights reserved.</p>
-          
+        <div className="flex md:flex-row flex-col justify-between items-center gap-4 pt-6 md:pt-8 border-white/10 border-t font-mono text-muted text-xs md:text-sm">
+          <p className="md:text-left text-center">© {new Date().getFullYear()} Mostafa Mohamed Ebrahem. All rights reserved.</p>
+
           <div className="flex items-center space-x-6">
             <a href="https://github.com/Mostafa2132" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-cursor-text="GITHUB">
               <FaGithub size={20} />
             </a>
-            <a href="#" className="hover:text-primary transition-colors" data-cursor-text="LINKEDIN">
+            <a href="https://www.linkedin.com/in/mostafa-m-ebrahem-81120a288/" className="hover:text-primary transition-colors" data-cursor-text="LINKEDIN">
               <FaLinkedin size={20} />
             </a>
             <a href="mailto:12m0stafa7@gmail.com" className="hover:text-primary transition-colors" data-cursor-text="EMAIL">
               <Mail size={20} />
             </a>
+            <a
+              href="https://wa.me/+201091320767"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary transition-colors"
+              data-cursor-text="WHATSAPP"
+            >
+              <FaWhatsapp size={20} />
+            </a>
           </div>
 
           <button
             onClick={scrollToTop}
-            className="hover:text-primary transition-colors uppercase tracking-widest"
+            className="hover:text-primary uppercase tracking-widest transition-colors"
             data-cursor-text="TOP"
           >
             Back to Top ↑

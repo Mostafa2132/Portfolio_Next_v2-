@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+
 import gsap from "gsap";
 
 export function LoadingSequence({ onComplete }: { onComplete: () => void }) {
@@ -65,13 +66,13 @@ export function LoadingSequence({ onComplete }: { onComplete: () => void }) {
       {isVisible && (
         <motion.div
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-background overflow-hidden"
+          className="z-[10000] fixed inset-0 flex flex-col justify-center items-center bg-background overflow-hidden"
         >
           <div ref={containerRef} className="flex flex-col items-center">
             {/* Logo placeholder - MME Monogram */}
             <div
               ref={logoRef}
-              className="text-primary font-heading text-6xl md:text-8xl font-bold tracking-tighter mb-8"
+              className="mb-8 font-heading font-bold text-primary text-6xl md:text-8xl tracking-tighter"
             >
               MME
             </div>
@@ -79,19 +80,19 @@ export function LoadingSequence({ onComplete }: { onComplete: () => void }) {
             {/* Name */}
             <h1
               ref={textRef}
-              className="text-foreground font-sans text-xl md:text-3xl font-light tracking-widest uppercase"
+              className="font-sans font-light text-foreground text-xl md:text-3xl uppercase tracking-widest"
             >
               Mostafa Mohamed Ebrahem
             </h1>
 
             {/* Progress Bar */}
-            <div className="w-48 h-[1px] bg-white/20 mt-8 overflow-hidden">
-              <div ref={progressRef} className="w-full h-full bg-primary" />
+            <div className="bg-white/20 mt-8 w-48 h-[1px] overflow-hidden">
+              <div ref={progressRef} className="bg-primary w-full h-full" />
             </div>
           </div>
           
           {/* Noise overlay */}
-          <div className="absolute inset-0 opacity-20 pointer-events-none bg-[url('/noise.png')] mix-blend-overlay" />
+          <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 pointer-events-none mix-blend-overlay" />
         </motion.div>
       )}
     </AnimatePresence>
