@@ -18,15 +18,12 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mostafa Mohamed Ebrahem | Frontend Engineer",
-  description: "Awwwards-winning personal portfolio of Mostafa Mohamed Ebrahem. Frontend Engineer, React Specialist, Creative Problem Solver.",
+  title: "Mostafa Mohamed Ebrahem — Frontend Engineer",
+  description: "Selected work and services by Mostafa Mohamed Ebrahem, a frontend engineer focused on crisp, high-performance web experiences.",
 };
 
-import { LenisProvider } from "@/components/providers/LenisProvider";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Fixed3D } from "@/components/ui/Fixed3D";
 
 export default function RootLayout({
   children,
@@ -39,13 +36,9 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} h-full antialiased dark`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <LenisProvider>
-          <CustomCursor />
-          <Fixed3D />
-          <Header />
-          <main className="flex-grow flex flex-col">{children}</main>
-          <Footer />
-        </LenisProvider>
+        <Header />
+        <main className="flex-grow flex flex-col">{children}</main>
+        <Footer />
       </body>
     </html>
   );
